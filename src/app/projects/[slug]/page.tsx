@@ -14,9 +14,6 @@ import { About, AtAGlance, Amenities, DetailSection, Highlights, Location, Prici
 
 type Props = { params: Promise<{ slug: string }> };
 
-// All slugs are prerendered via generateStaticParams; the page may block on params.
-export const instant = false;
-
 export function generateStaticParams() {
   return projects.map((p) => ({ slug: p.slug }));
 }

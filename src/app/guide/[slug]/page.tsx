@@ -14,8 +14,6 @@ import { articles, categoryLabels, getArticle, slugify } from "@/data/articles";
 import { getProject, type Project } from "@/data/projects";
 import { waLink } from "@/data/site";
 
-// All slugs are prerendered via generateStaticParams; the page may block on params.
-export const instant = false;
 
 export function generateStaticParams() {
   return articles.map((a) => ({ slug: a.slug }));
