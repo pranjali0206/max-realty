@@ -1,26 +1,493 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/* ───────────────────────── Design tokens ───────────────────────── */
+@theme {
+  /* Red tonal scale (from logo red #EC1824) */
+  --color-red-50: #fff4f4;
+  --color-red-100: #ffe3e4;
+  --color-red-200: #f9c2c5;
+  --color-red-300: #f38c91;
+  --color-red-500: #ec1824;
+  --color-red-600: #cf111c;
+  --color-red-700: #a3151d;
+  --color-red-800: #7a0a12; /* home hero */
+  --color-red-900: #5e0c11;
+  --color-brand: #ec1824;
+  --color-pinkline: #f1d3d5;
+  --color-dark-accent: #ff8a90;
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  /* Neutral scale */
+  --color-n-0: #ffffff;
+  --color-n-50: #faf8f8;
+  --color-n-75: #fff6f6;
+  --color-n-100: #f3f2f4;
+  --color-n-150: #eeeef2;
+  --color-n-200: #e4e4ea;
+  --color-n-400: #9a9aa6;
+  --color-n-600: #5a5a66;
+  --color-n-800: #2a2a33;
+  --color-n-900: #16161d;
+  --color-ink: #16161d;
+  --color-muted: #5a5a66;
+  /* Home hero (hub & spoke). Soft tones are for small solid fills only (see .hh in this file). */
+  --color-body: #4a4a57;
+  --color-line: #e8e8ec;
+  --color-dot: #ececf0;
+  --color-blush: #ffe4e6;
+  --color-rose: #ff8fa3;
+  --color-peach: #ffd9c7;
+  --color-coral: #ff6b4a;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  /* Success (WhatsApp + confirmations only) */
+  --color-success: #1a7f45; /* AA-safe shade of #1E8E4E (5.0:1 with white) */
+
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-hindi: var(--font-devanagari), var(--font-jakarta), sans-serif;
+  --font-script: var(--font-script-face), cursive;
+
+  /* Radii system: 8 / 16 / 24 / pill */
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+
+  --shadow-card: 0 12px 32px rgba(22, 22, 29, 0.07);
+  --shadow-card-hover: 0 20px 48px rgba(22, 22, 29, 0.12);
+  --shadow-soft: 0 4px 16px rgba(22, 22, 29, 0.06);
+  --shadow-red: 0 10px 24px rgba(236, 24, 36, 0.24);
+
+  --ease-out-premium: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --animate-marquee: marquee 48s linear infinite;
+  --animate-drift: drift 26s ease-in-out infinite alternate;
+  --animate-drift-slow: drift 32s ease-in-out infinite alternate-reverse;
+  --animate-shimmer: shimmer 1.6s ease-in-out infinite;
+  --animate-pulse-ring: pulse-ring 1.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+
+  @keyframes marquee {
+    from { transform: translate3d(0, 0, 0); }
+    to { transform: translate3d(-50%, 0, 0); }
+  }
+  @keyframes drift {
+    0% { transform: translate3d(0, 0, 0) scale(1); }
+    50% { transform: translate3d(40px, -24px, 0) scale(1.06); }
+    100% { transform: translate3d(-32px, 16px, 0) scale(0.96); }
+  }
+  @keyframes shimmer {
+    from { transform: translateX(-100%); }
+    to { transform: translateX(100%); }
+  }
+  @keyframes hero-in {
+    from { opacity: 0; transform: translate3d(0, 20px, 0); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes hero-rise {
+    from { transform: translate3d(0, 16px, 0); }
+    to { transform: none; }
+  }
+  @keyframes pulse-ring {
+    0% { transform: scale(1); opacity: 0.55; }
+    100% { transform: scale(1.7); opacity: 0; }
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* ───────────────────────── Base ───────────────────────── */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: #ffffff;
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.6;
+    font-feature-settings: "ss01";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  h1, h2, h3, h4 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  ::selection {
+    background: var(--color-red-100);
+    color: var(--color-red-900);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-red-500);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  [lang="hi"] {
+    font-family: var(--font-hindi);
+    letter-spacing: 0 !important;
+    text-transform: none !important;
+  }
 }
+
+/* ───────────────────────── Type scale ───────────────────────── */
+/* CSS-only entrance for above-the-fold hero content: runs from first paint, no JS/hydration wait (keeps LCP fast).
+   Stagger with style={{ "--d": "120ms" }}. Disabled entirely under reduced motion (see bottom of file). */
+@utility hero-in {
+  animation: hero-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0ms) both;
+}
+
+/* Transform-only variant for the LCP candidates (h1, intro): visible from the very first paint. */
+@utility hero-rise {
+  animation: hero-rise 0.6s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0ms) both;
+}
+
+@utility t-display {
+  font-size: clamp(2.5rem, 1.6rem + 3.2vw, 4.5rem);
+  font-weight: 800;
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+}
+@utility t-h1 {
+  font-size: clamp(2.25rem, 1.7rem + 2vw, 3.5rem);
+  font-weight: 800;
+  line-height: 1.06;
+  letter-spacing: -0.03em;
+}
+@utility t-h2 {
+  font-size: clamp(2.25rem, 1.95rem + 1vw, 3rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+}
+@utility t-h3 {
+  font-size: clamp(1.375rem, 1.3rem + 0.3vw, 1.625rem);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+@utility t-body-l {
+  font-size: 1.125rem;
+  line-height: 1.65;
+}
+@utility t-small {
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.5;
+}
+@utility t-eyebrow {
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1.4;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+}
+@utility t-num {
+  font-variant-numeric: tabular-nums;
+  font-weight: 800;
+}
+@utility hindi {
+  font-family: var(--font-hindi);
+  font-weight: 600;
+  color: var(--color-red-700);
+  letter-spacing: 0;
+}
+
+/* Content container: 1200px + 24px gutters */
+@utility container-site {
+  width: 100%;
+  max-width: 1248px;
+  margin-inline: auto;
+  padding-inline: 20px;
+  @media (width >= 768px) {
+    padding-inline: 24px;
+  }
+}
+
+@utility section-y {
+  padding-block: 64px;
+  @media (width >= 1024px) {
+    padding-block: 120px;
+  }
+}
+
+@utility link-u {
+  text-decoration-line: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 5px;
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Faint grid texture (56px, #EEEEF2) */
+@utility bg-grid {
+  background-image:
+    linear-gradient(to right, #eeeef2 1px, transparent 1px),
+    linear-gradient(to bottom, #eeeef2 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+@utility mask-fade-y {
+  mask-image: linear-gradient(to bottom, transparent, black 18%, black 82%, transparent);
+}
+@utility mask-fade-x {
+  mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+}
+
+/* Shine sweep on primary buttons */
+.btn-shine::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.35) 50%, transparent 70%);
+  transform: translateX(-120%);
+  transition: transform 700ms var(--ease-out-premium);
+  pointer-events: none;
+}
+.btn-shine:hover::after {
+  transform: translateX(120%);
+}
+
+/* Article prose */
+.prose-site h2 {
+  font-size: 1.75rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  margin: 48px 0 16px;
+  scroll-margin-top: 96px;
+}
+.prose-site h3 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin: 32px 0 8px;
+}
+.prose-site p,
+.prose-site li {
+  font-size: 1.0625rem;
+  line-height: 1.75;
+  color: #2a2a33;
+}
+.prose-site p { margin: 0 0 16px; }
+.prose-site ul { list-style: disc; padding-left: 24px; margin: 0 0 16px; }
+.prose-site li { margin-bottom: 8px; }
+.prose-site li::marker { color: var(--color-red-500); }
+.prose-site a { color: var(--color-red-700); text-decoration: underline; text-underline-offset: 4px; }
+
+/* ───────────────────── Home hero: editorial brand story ─────────────────────
+   Scoped to .hh (src/components/home/HeroHub.tsx): one large architectural photo with four floating
+   category cards (left), serif headline + story (right). Palette: red #E51B27 / deep red #B90F1C,
+   heading #17171C, body #626575, paper #FAF9F6. Restrained motion; none with reduced motion. */
+:root {
+  --grad-primary: linear-gradient(135deg, #e51b27 0%, #b90f1c 50%, #9a0c17 100%);
+  --grad-rule: linear-gradient(90deg, #e51b27, #b90f1c);
+}
+
+@keyframes hh-line-up { from { transform: translate3d(0, 100%, 0); } }
+@keyframes hh-grow-x { from { transform: scaleX(0); } }
+@keyframes hh-up { from { opacity: 0; transform: translate3d(0, 16px, 0); } }
+@keyframes hh-rise { from { transform: translate3d(0, 16px, 0); } }
+@keyframes hh-mark { from { opacity: 0; transform: scale(0.8); } }
+@keyframes hx-img { from { opacity: 0; transform: scale(1.035); } }
+@keyframes hx-neon { 0%, 100% { filter: brightness(1) saturate(1); } 50% { filter: brightness(1.18) saturate(1.25); } }
+@keyframes hx-shine { 0% { background-position: 100% 0; } 30%, 100% { background-position: 0% 0; } }
+@keyframes hx-twinkle {
+  0%, 100% { opacity: 0; transform: scale(0.3) rotate(0deg); }
+  45% { opacity: 1; transform: scale(1) rotate(45deg); }
+  70% { opacity: 0.6; transform: scale(0.75) rotate(70deg); }
+}
+@keyframes hh-underline {
+  0% { transform: scaleX(1); transform-origin: right; }
+  45% { transform: scaleX(0); transform-origin: right; }
+  46% { transform: scaleX(0); transform-origin: left; }
+  100% { transform: scaleX(1); transform-origin: left; }
+}
+
+@layer components {
+  /* Hero palette: shared tokens re-pointed inside the hero only */
+  .hh {
+    --color-ink: #17171c;
+    --color-body: #626575;
+    --color-muted: #626575;
+    --color-red-500: #e51b27;
+    --color-red-600: #b90f1c;
+    --color-red-700: #b90f1c;
+    background-color: #fdfbfa;
+  }
+  .hh :focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 4px;
+    border-radius: 0;
+  }
+
+  /* Blueprint grid: thin, warm, almost invisible; fades out towards the edges */
+  .hh-grid {
+    background-image:
+      linear-gradient(to right, rgba(120, 104, 84, 0.07) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(120, 104, 84, 0.07) 1px, transparent 1px);
+    background-size: 64px 64px;
+    -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 45%, #000 30%, transparent 85%);
+    mask-image: radial-gradient(ellipse 80% 70% at 50% 45%, #000 30%, transparent 85%);
+  }
+
+  .hh-h1 {
+    font-family: var(--font-playfair), Georgia, "Times New Roman", serif;
+    font-weight: 600;
+    font-size: clamp(40px, 11vw, 50px);
+    line-height: 1.04;
+    letter-spacing: -0.015em;
+    color: var(--color-ink);
+    font-feature-settings: "kern", "liga";
+  }
+  @media (width >= 768px) {
+    .hh-h1 { font-size: clamp(52px, 5vw, 76px); }
+  }
+  /* Each line slides up inside its own mask; extra bottom room keeps descenders unclipped */
+  .hh-mask {
+    display: block;
+    overflow: hidden;
+    padding-bottom: 0.14em;
+    margin-bottom: -0.14em;
+  }
+  .hh-line {
+    display: block;
+    text-wrap: balance;
+    animation: hh-line-up 700ms var(--ease-out-premium) var(--d, 0ms) both;
+  }
+  @media (width >= 1024px) {
+    .hh-line { text-wrap-mode: nowrap; }
+  }
+  /* "reality.": same font, size, weight, style and baseline; red with a light that sweeps across it now and then */
+  .hh-reality {
+    color: var(--color-red-500);
+    background-image: linear-gradient(110deg, #e51b27 0%, #e51b27 42%, #ffb4ba 50%, #e51b27 58%, #e51b27 100%);
+    background-size: 260% 100%;
+    background-position: 100% 0;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: hx-shine 5s ease-in-out 1.4s infinite;
+  }
+  @media (forced-colors: active) {
+    .hh-reality { background: none; -webkit-text-fill-color: CanvasText; }
+  }
+  /* Sparkles around the headline: twinkle in and out, staggered */
+  .hx-spark { opacity: 0; animation: hx-twinkle 3.2s ease-in-out var(--d, 0ms) infinite; }
+
+  .hh-rule {
+    background-image: var(--grad-rule);
+    transform-origin: left;
+    animation: hh-grow-x 500ms var(--ease-out-premium) 450ms both;
+  }
+  .hh-up { animation: hh-up 600ms var(--ease-out-premium) var(--d, 0ms) both; }
+  /* Transform-only variant for the story paragraph: visible from the first paint (fast LCP) */
+  .hh-rise { animation: hh-rise 600ms var(--ease-out-premium) var(--d, 0ms) both; }
+  .hh-mark {
+    font-family: var(--font-playfair), Georgia, serif;
+    animation: hh-mark 600ms var(--ease-out-premium) var(--d, 0ms) both;
+  }
+  .hh-hindi { font-family: var(--font-deva-serif), "Noto Serif Devanagari", serif; }
+
+  /* Primary CTA: gradient shifts on hover, arrow nudges right */
+  .hh-btn {
+    background-image: var(--grad-primary);
+    background-size: 200% 200%;
+    background-position: 0% 0%;
+    transition: background-position 500ms var(--ease-out-premium);
+  }
+  .hh-btn:hover { background-position: 100% 100%; }
+  .hh-btn .hh-arrow { transition: transform 300ms var(--ease-out-premium); }
+  .hh-btn:hover .hh-arrow { transform: translateX(4px); }
+  /* Secondary CTA: underline retracts to the right, then grows back from the left */
+  .hh-link:hover .hh-underline { animation: hh-underline 600ms var(--ease-out-premium); }
+
+  /* Architectural photo: fade + gentle scale on entrance (CSS, so it never waits for JavaScript) */
+  .hx-img { animation: hx-img 900ms var(--ease-out-premium) both; }
+  /* Neon ring around the centre photo: a slow glow pulse */
+  .hx-neon { animation: hx-neon 3.6s ease-in-out infinite; }
+  /* Category cards: staggered fade-up (on the wrapper, so hover can move the card itself) */
+  .hx-card { animation: hh-up 600ms var(--ease-out-premium) var(--d, 0ms) both; }
+  /* Honeycomb infographic (hero/HexInfographic.tsx): soft shadow on the clipped hexagon, lift on hover */
+  .hx-hex {
+    filter: drop-shadow(0 14px 22px rgba(23, 23, 28, 0.13));
+    transition: transform 300ms var(--ease-out-premium), filter 300ms var(--ease-out-premium);
+  }
+  .hx-hex:hover,
+  .hx-hex:focus-visible {
+    transform: translateY(-6px);
+    filter: drop-shadow(0 22px 30px rgba(23, 23, 28, 0.18));
+  }
+  /* Small honeycomb (phones / narrow columns): keep icon, name and count, drop the short line */
+  @container (width < 500px) {
+    .hx-blurb { display: none; }
+  }
+
+  /* Faded skyline photo behind the story column: pale, desaturated, dissolving into the page */
+  .hx-skyline {
+    opacity: 0.1;
+    filter: grayscale(0.6) sepia(0.2);
+    -webkit-mask-image: linear-gradient(to left, #000 10%, transparent 80%), linear-gradient(to top, #000 30%, transparent 95%);
+    mask-image: linear-gradient(to left, #000 10%, transparent 80%), linear-gradient(to top, #000 30%, transparent 95%);
+    -webkit-mask-composite: source-in;
+    mask-composite: intersect;
+  }
+}
+
+/* "Let's talk" pendulum (src/components/home/PendulumTalk.tsx): the answer lands in the brand red gradient */
+.pd-answer {
+  background-image: linear-gradient(90deg, #ff6b4a, #ec1824 45%, #a3111b);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+@media (forced-colors: active) {
+  .pd-answer { background: none; -webkit-text-fill-color: CanvasText; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.001ms !important;
+  }
+  .hero-in,
+  .hero-rise,
+  .hh-intro,
+  .hx-img,
+  .hx-neon,
+  .hx-card,
+  .hx-spark,
+  .hh-reality,
+  .hh-link:hover .hh-underline {
+    animation: none !important;
+  }
+}
+
+/* Explore-by-location map: single soft pulsing ring on the active pin */
+.xm-pulse::after {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border: 2px solid #ec1824;
+  animation: xm-pulse 1.8s ease-out infinite;
+  pointer-events: none;
+}
+@keyframes xm-pulse {
+  from { opacity: 0.7; transform: scale(1); }
+  to { opacity: 0; transform: scale(1.35, 1.6); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .xm-pulse::after { animation: none; opacity: 0.5; }
+}
+.maplibregl-ctrl-group { border-radius: 0 !important; }
+.maplibregl-ctrl-attrib { font-size: 11px; }
+#explore .maplibregl-ctrl-bottom-right { max-width: 100%; }
+#explore .maplibregl-ctrl-attrib { margin: 0 !important; text-align: right; line-height: 1.35; }
