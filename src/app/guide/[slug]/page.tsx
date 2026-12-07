@@ -125,9 +125,6 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
               <div className="pointer-events-none absolute -right-16 -top-16 -z-10 h-48 w-48 rounded-full bg-red-500/15 blur-3xl" aria-hidden="true" />
               <h2 className="text-[24px] font-extrabold leading-tight tracking-[-0.02em]">Have a question about this?</h2>
               <p className="mt-2 text-n-800">Talk to an advisor who does this every day. No pressure, just answers.</p>
-              <p lang="hi" className="hindi mt-1">
-                सही प्रॉपर्टी, सही दाम, सही सलाह
-              </p>
               <div className="mt-6 flex flex-col gap-3 sm:flex-row">
                 <EnquireButton mode="enquire">Talk to an advisor</EnquireButton>
                 <Button href={waLink()} variant="whatsapp" icon={<WhatsAppIcon />}>

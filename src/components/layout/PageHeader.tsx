@@ -38,7 +38,6 @@ export function PageHeader({
   title,
   accent,
   intro,
-  hindi,
   children,
   align = "left",
 }: {
@@ -47,7 +46,6 @@ export function PageHeader({
   title: string;
   accent?: string;
   intro?: string;
-  hindi?: string;
   children?: React.ReactNode;
   align?: "left" | "center";
 }) {
@@ -58,7 +56,7 @@ export function PageHeader({
         <div className={align === "center" ? "flex justify-center" : undefined}>
           <Breadcrumb items={crumbs} />
         </div>
-        <SectionHeader as="h1" className="mt-8" eyebrow={eyebrow} title={title} accent={accent} intro={intro} hindi={hindi} align={align}>
+        <SectionHeader as="h1" className="mt-8" eyebrow={eyebrow} title={title} accent={accent} intro={intro} align={align}>
           {children}
         </SectionHeader>
       </div>

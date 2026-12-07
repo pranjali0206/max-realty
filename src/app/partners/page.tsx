@@ -92,7 +92,7 @@ export default function PartnersPage() {
       <section id="join" className="section-y scroll-mt-24">
         <div className="container-site grid gap-12 lg:grid-cols-12 lg:gap-6">
           <div className="lg:col-span-5">
-            <SectionHeader eyebrow="Apply" title="Join the {accent}." accent="network" intro="Takes a minute. Our partner desk will call you back." hindi="साथ मिलकर, सही सौदा।" />
+            <SectionHeader eyebrow="Apply" title="Join the {accent}." accent="network" intro="Takes a minute. Our partner desk will call you back." />
           </div>
           <Reveal delay={0.1} className="lg:col-span-7">
             <div className="rounded-lg border border-n-150 bg-white p-6 shadow-card md:p-12">
@@ -120,7 +120,7 @@ export default function PartnersPage() {
         </div>
       </section>
 
-      <CtaStrip title="Have a buyer " accent="right now?" sub="Book a site visit for your client. We'll plan the route." hindi="" />
+      <CtaStrip title="Have a buyer " accent="right now?" sub="Book a site visit for your client. We'll plan the route." />
     </>
   );
 }

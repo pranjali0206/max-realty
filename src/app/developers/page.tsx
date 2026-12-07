@@ -80,7 +80,7 @@ export default function DevelopersPage() {
       <section id="list-project" className="section-y scroll-mt-24">
         <div className="container-site grid gap-12 lg:grid-cols-12 lg:gap-6">
           <div className="lg:col-span-5">
-            <SectionHeader eyebrow="Share your project" title="Tell us about your {accent}." accent="project" intro="We reply within [X] working days. RERA number helps us verify faster." hindi="आपका प्रोजेक्ट, हमारी ज़िम्मेदारी।" />
+            <SectionHeader eyebrow="Share your project" title="Tell us about your {accent}." accent="project" intro="We reply within [X] working days. RERA number helps us verify faster." />
           </div>
           <Reveal delay={0.1} className="lg:col-span-7">
             <div className="rounded-lg border border-n-150 bg-white p-6 shadow-card md:p-12">
@@ -108,7 +108,7 @@ export default function DevelopersPage() {
         </div>
       </section>
 
-      <CtaStrip title="Prefer to talk it " accent="through?" sub="Meet our team at the Bengali Square office or invite us to your site." hindi="" />
+      <CtaStrip title="Prefer to talk it " accent="through?" sub="Meet our team at the Bengali Square office or invite us to your site." />
     </>
   );
 }

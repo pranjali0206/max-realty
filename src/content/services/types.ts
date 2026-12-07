@@ -17,7 +17,6 @@ export type ServiceContent = {
   /** The one-line promise from the dropdown */
   oneLiner: string;
   intro: string;
-  hindi: string;
   ticks: string[];
   /** Small floating chip on the hero image. Never a statistic that isn't confirmed. */
   heroChip: { icon: LucideIcon; label: string; value: string };
@@ -30,7 +29,7 @@ export type ServiceContent = {
   faqs: Faq[];
   /** Project slugs for the related-projects strip */
   relatedProjects: string[];
-  cta: { title: string; sub: string; hindi?: string };
+  cta: { title: string; sub: string };
   form: { title: string; intro: string };
   /** Shown under the page-specific section, and near forms/tools */
   disclaimer?: string;

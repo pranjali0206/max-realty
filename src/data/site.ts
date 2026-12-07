@@ -1,4 +1,5 @@
 import { serviceMeta } from "@/content/services/meta";
+import { videoPoster, videoSrc } from "@/lib/video";
 
 /**
  * Site-wide content. Anything in [SQUARE BRACKETS] is a placeholder the client
@@ -34,7 +35,6 @@ export const site = {
     youtube: "https://www.youtube.com/@MaxRealty-m4q",
   },
   tagline: "Verified projects, honest advice, one advisor from first visit to registry.",
-  hindiLine: "सही प्रॉपर्टी, सही दाम, सही सलाह",
 } as const;
 
 export function waLink(project?: string) {
@@ -167,14 +167,32 @@ export const stats = [
   { text: "Next", label: "Could be you" },
 ] as const satisfies readonly ({ value: number; suffix: string; label: string } | { text: string; label: string })[];
 
+/**
+ * The FAQ from the current maxrealty.in (Contact Us page, the only FAQ on that site), answers word for word.
+ * They read like the WordPress theme's sample text ("luxury properties", "property management", "these areas");
+ * the client should confirm each claim before launch.
+ */
 export const homeFaqs = [
-  { q: "Are these projects RERA-registered?", a: "[ANSWER: explain that every listed project is registered with MP RERA, where the RERA number is shown and how buyers can verify it on the MP RERA portal.]" },
-  { q: "Can I get a home loan for a plot?", a: "[ANSWER: explain plot loans vs plot + construction loans, which partner banks offer them and typical eligibility.]" },
-  { q: "Which documents will I see before booking?", a: "[ANSWER: list documents shown before booking, e.g. RERA certificate, title documents, layout approval, diversion order.]" },
-  { q: "How does the registry work?", a: "[ANSWER: step-by-step registry process, stamp duty and who accompanies the buyer.]" },
-  { q: "Can NRIs buy here?", a: "[ANSWER: NRI eligibility, payment through NRE/NRO accounts, power of attorney and video site visits.]" },
-  { q: "How do site visits work?", a: "[ANSWER: how to book, pickup options, how many projects in one visit, typical duration.]" },
-  { q: "Do you charge buyers a fee?", a: "[ANSWER: Max Realty's fee policy for buyers.]" },
+  {
+    q: "What services do you offer in purchasing properties?",
+    a: "We provide personalized consultation for purchasing luxury properties, including custom property searches, negotiation assistance, and support throughout the entire acquisition process, including connections with industry professionals such as lawyers and notaries.",
+  },
+  {
+    q: "How can I list my property on your website?",
+    a: "You can contact us directly through our contact form or by phone to schedule an appointment with one of our experts. We will evaluate your property and create a customized marketing strategy to ensure you get the best possible return.",
+  },
+  {
+    q: "Do you offer property management services?",
+    a: "Yes, we offer comprehensive property management services for luxury homes, including maintenance, rental management, and oversight of daily operations to ensure your investment is always in top condition.",
+  },
+  {
+    q: "What are the advantages of purchasing a property?",
+    a: "Purchasing a property in these areas means investing in some of the most prestigious and sought-after locations, offering a unique blend of luxury, security, and high quality of life. These areas are known for their natural beauty, exclusive amenities, and strong property value retention.",
+  },
+  {
+    q: "Can I arrange a virtual tour for a property I'm interested in?",
+    a: "Absolutely. We offer detailed and personalized virtual tours for every property, allowing you to explore homes from anywhere in the world. Contact us to schedule a virtual tour appointment.",
+  },
 ];
 
 export const processSteps = [
@@ -186,7 +204,7 @@ export const processSteps = [
 ];
 
 /** Project reels, in the order of the old site's "Project Reels" page. Files in /public/videos. */
-const v = (base: string) => ({ src: `/videos/${base}.mp4`, poster: `/videos/${base}.jpg` });
+const v = (base: string) => ({ src: videoSrc(base), poster: videoPoster(base) });
 export const reels = [
   { id: "r1", title: "Kanadia Top Colony", slug: "kanadia-top-colony", tag: "Duplex villas", ...v("kanadia-top-colony-1") },
   { id: "r2", title: "Shubh Labh Homes", slug: "shubh-labh-homes", tag: "Bungalows & plots", ...v("shubh-labh-homes-1") },

@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { Breadcrumb } from "@/components/layout/PageHeader";
-import { devanagariSerif, playfair } from "@/components/home/hero/fonts";
+import { playfair } from "@/components/home/hero/fonts";
 import { cn } from "@/lib/cn";
 
 /**
@@ -12,7 +12,7 @@ const SKY = "linear-gradient(180deg,#71859f 0%,#94a1b6 20%,#bdb6bc 36%,#d9c6bb 5
 
 export function AboutHero() {
   return (
-    <section aria-labelledby="page-title" className={cn("relative isolate overflow-hidden pt-16 lg:pt-20", playfair.variable, devanagariSerif.variable)}>
+    <section aria-labelledby="page-title" className={cn("relative isolate overflow-hidden pt-16 lg:pt-20", playfair.variable)}>
       <div className="relative lg:min-h-[max(660px,calc(100svh-80px))]" style={{ background: SKY }}>
         {/* photo: top block on phones, left half on desktop; the sky side feathers into the background */}
         <div className="relative h-[440px] [mask-image:linear-gradient(180deg,#000_62%,transparent)] sm:h-[560px] lg:absolute lg:inset-y-0 lg:left-0 lg:h-auto lg:w-[54%] lg:[mask-image:linear-gradient(90deg,#000_52%,transparent_98%)]">
@@ -55,10 +55,9 @@ export function AboutHero() {
 
             <figure className="mt-7 max-w-[500px] pl-[6%] md:pl-[10%]">
               <blockquote>
-                <p lang="hi" className="font-[family-name:var(--font-deva-serif)] text-[21px] font-semibold leading-[1.45] text-[#7a1018] md:text-[25px]">
-                  “घर ईंटों से नहीं, अपनों के सपनों से बनता है।”
+                <p className="font-[family-name:var(--font-playfair)] text-[21px] font-semibold italic leading-[1.45] text-[#7a1018] md:text-[25px]">
+                  “A home isn&apos;t built from bricks. It&apos;s built from the dreams of the people you love.”
                 </p>
-                <p className="mt-1.5 text-[14px] italic text-[#3a3f52] md:text-[15px]">A home isn&apos;t built from bricks. It&apos;s built from the dreams of the people you love.</p>
               </blockquote>
             </figure>
 

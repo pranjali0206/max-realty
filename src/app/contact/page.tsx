@@ -27,7 +27,6 @@ export default function ContactPage() {
         title="Let's find the {accent}."
         accent="right property"
         intro="Call, message or drop by the office. Tell us what you're looking for and an advisor will take it from there."
-        hindi="बात कीजिए, सलाह मुफ़्त है।"
       />
 
       <section className="pb-16 lg:pb-24">

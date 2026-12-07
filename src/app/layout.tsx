@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Dancing_Script, Noto_Sans_Devanagari, Plus_Jakarta_Sans } from "next/font/google";
+import { Dancing_Script, Plus_Jakarta_Sans } from "next/font/google";
 import { MotionConfig } from "framer-motion";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
@@ -10,7 +10,6 @@ import "./globals.css";
 
 // Plus Jakarta Sans as a single variable file covers 400–800 with one request.
 const jakarta = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-jakarta", display: "swap" });
-const devanagari = Noto_Sans_Devanagari({ subsets: ["devanagari"], weight: "600", variable: "--font-devanagari", display: "swap" });
 // Only used for the "Realty" wordmark until the official logo SVG is dropped in.
 const script = Dancing_Script({ subsets: ["latin"], weight: "700", variable: "--font-script-face", display: "swap", preload: false });
 
@@ -26,7 +25,7 @@ export const viewport: Viewport = { themeColor: "#ffffff", width: "device-width"
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en-IN" className={`${jakarta.variable} ${devanagari.variable} ${script.variable}`}>
+    <html lang="en-IN" className={`${jakarta.variable} ${script.variable}`}>
       <body className="min-h-dvh overflow-x-clip">
         <MotionConfig reducedMotion="user">
           <EnquiryProvider>

@@ -10,7 +10,6 @@ export const homeLoans: ServiceContent = {
   oneLiner: "Compare banks, get sanctioned",
   intro:
     "We look at your income and the property, compare offers from banks and housing finance companies, and stay with your file until the money is disbursed.",
-  hindi: "लोन की भागदौड़ हम संभालेंगे।",
   ticks: ["Eligibility checked before you apply", "Offers compared side by side, in plain words", "One advisor follows up till disbursement"],
   heroChip: { icon: UserRound, label: "Your file", value: "One advisor, start to sanction" },
   image: {
@@ -98,7 +97,7 @@ export const homeLoans: ServiceContent = {
     },
   ],
   relatedProjects: ["kanadia-top-colony", "spring-valley", "ruchi-lifescapes"],
-  cta: { title: "Found the home? Let's get the loan sorted.", sub: "One advisor for the property and the paperwork.", hindi: "लोन की भागदौड़ हम संभालेंगे।" },
+  cta: { title: "Found the home? Let's get the loan sorted.", sub: "One advisor for the property and the paperwork." },
   form: { title: "Get a loan advisor to call you", intro: "Share your number and a line about what you need. We usually call back within working hours." },
   disclaimer: "Indicative only. Not financial advice. Loan approval, amount, rate and fees are decided by the lender.",
   seo: {

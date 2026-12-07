@@ -10,7 +10,6 @@ export const propertyValuation: ServiceContent = {
   oneLiner: "Know the fair price",
   intro:
     "Buying or selling, get a realistic price range based on recent deals and current projects in the same area, with the reasons behind it.",
-  hindi: "सही दाम, सही फ़ैसला।",
   ticks: ["Based on recent deals nearby", "Size, frontage and approvals considered", "Clear range with reasons, not a guess"],
   heroChip: { icon: MapPinned, label: "Covering", value: "4 growth corridors of Indore" },
   image: {
@@ -74,7 +73,7 @@ export const propertyValuation: ServiceContent = {
     },
   ],
   relatedProjects: ["satvik-green", "nrk-palmfield", "oscar-sanctuary"],
-  cta: { title: "Price it right, from the start.", sub: "Talk to an advisor who knows the area.", hindi: "सही दाम, सही फ़ैसला।" },
+  cta: { title: "Price it right, from the start.", sub: "Talk to an advisor who knows the area." },
   form: { title: "Ask a quick question", intro: "Prefer to talk first? Leave your number and we'll call." },
   disclaimer: "Indicative only. A price opinion based on market information, not a registered valuer's report and not financial advice.",
   seo: {

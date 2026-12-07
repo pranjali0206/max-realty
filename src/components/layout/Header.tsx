@@ -231,9 +231,6 @@ export function Header() {
               <a href={waLink()} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-14 items-center justify-center gap-2 rounded-full bg-success font-semibold text-white">
                 <WhatsAppIcon /> WhatsApp us
               </a>
-              <p lang="hi" className="hindi mt-2 text-center">
-                {site.hindiLine}
-              </p>
             </div>
           </motion.div>
         )}

@@ -17,7 +17,7 @@ export function ContactBlock() {
       <Backdrop glows="left" />
       <div className="container-site grid gap-12 lg:grid-cols-12 lg:gap-6">
         <div className="lg:col-span-6">
-          <SectionHeader eyebrow="Get in touch" title="Tell us what you're {accent}" accent="looking for." intro="Budget, area, plot or home. Share a little and an advisor will call with options that fit." hindi={site.hindiLine} />
+          <SectionHeader eyebrow="Get in touch" title="Tell us what you're {accent}" accent="looking for." intro="Budget, area, plot or home. Share a little and an advisor will call with options that fit." />
           <Stagger className="mt-12 grid gap-4">
             {rows.map((r) => (
               <RevealItem key={r.label}>

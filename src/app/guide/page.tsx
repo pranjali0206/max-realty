@@ -21,7 +21,6 @@ export default function GuidePage() {
         title="Buy with {accent}, not guesswork."
         accent="clarity"
         intro="Short, honest guides on Indore's areas, RERA, documents and loans. Written for first-time buyers."
-        hindi="जानकारी पहले, फ़ैसला बाद में।"
       />
       <section className="pb-16 lg:pb-24">
         <div className="container-site">
@@ -34,7 +33,7 @@ export default function GuidePage() {
           </div>
         </div>
       </section>
-      <CtaStrip title="Rather just " accent="ask someone?" sub="Call or WhatsApp. An advisor will answer in plain words." hindi="सवाल पूछिए, बेझिझक।" />
+      <CtaStrip title="Rather just " accent="ask someone?" sub="Call or WhatsApp. An advisor will answer in plain words." />
     </>
   );
 }

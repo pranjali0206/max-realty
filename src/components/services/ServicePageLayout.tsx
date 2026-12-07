@@ -78,7 +78,6 @@ export function ServicePageLayout({ content: s, children, deepFirst = false }: {
         lead={s.oneLiner}
         intro={s.intro}
         ticks={s.ticks}
-        hindi={s.hindi}
         service={s.title}
         image={s.image.hero}
         imageAlt={s.image.heroAlt}
@@ -111,7 +110,7 @@ export function ServicePageLayout({ content: s, children, deepFirst = false }: {
 
       <RelatedBlock services={allServices.filter((x) => x.slug !== s.slug)} projectSlugs={s.relatedProjects} />
 
-      <ServiceCtaBand title={s.cta.title} sub={s.cta.sub} hindi={s.cta.hindi} service={s.title} />
+      <ServiceCtaBand title={s.cta.title} sub={s.cta.sub} service={s.title} />
 
       <ServiceEnquirySection service={s.title} title={s.form.title} intro={s.form.intro} source={`service:${s.slug}`} />
     </>

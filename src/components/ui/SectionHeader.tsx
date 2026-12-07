@@ -8,7 +8,6 @@ type Props = {
   title: string;
   accent?: string;
   intro?: string;
-  hindi?: string;
   align?: "left" | "center";
   dark?: boolean;
   as?: "h1" | "h2";
@@ -22,7 +21,7 @@ type Props = {
  * Section header pattern used on every section:
  * eyebrow (12px caps) → 16px → H2 with ONE red word → 16px → muted intro (max 600px).
  */
-export function SectionHeader({ eyebrow, title, accent, intro, hindi, align = "left", dark, as = "h2", className, id, children }: Props) {
+export function SectionHeader({ eyebrow, title, accent, intro, align = "left", dark, as = "h2", className, id, children }: Props) {
   const [before, after] = accent ? title.split("{accent}") : [title, ""];
   const H = as;
   return (
@@ -40,14 +39,9 @@ export function SectionHeader({ eyebrow, title, accent, intro, hindi, align = "l
           {after}
         </H>
       </RevealItem>
-      {(intro || hindi) && (
+      {intro && (
         <RevealItem className="max-w-[600px]">
-          {intro && <p className={cn("t-body-l", dark ? "text-white/75" : "text-muted")}>{intro}</p>}
-          {hindi && (
-            <p lang="hi" className={cn("hindi mt-2 text-[1rem]", dark && "!text-dark-accent")}>
-              {hindi}
-            </p>
-          )}
+          <p className={cn("t-body-l", dark ? "text-white/75" : "text-muted")}>{intro}</p>
         </RevealItem>
       )}
       {children && <RevealItem>{children}</RevealItem>}

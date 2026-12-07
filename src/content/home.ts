@@ -5,12 +5,12 @@ import type { ProjectType } from "@/data/projects";
  * (Hero copy lives in src/content/hero.ts.)
  */
 
-/** One line per project type, in the same style as the hero quote: Hindi line + English translation. */
-export const typeQuotes: Record<ProjectType, { hindi: string; english: string }> = {
-  plots: { hindi: "अपनी ज़मीन, अपने सपनों की नींव", english: "Your own land, the foundation of your dreams." },
-  villas: { hindi: "अपना आँगन, अपना आसमान", english: "Your own courtyard, your own sky." },
-  apartments: { hindi: "शहर की रौनक, घर का सुकून", english: "The buzz of the city, the calm of home." },
-  commercial: { hindi: "सही पता, बढ़ता कारोबार", english: "The right address, a growing business." },
+/** One short line per project type, shown under the big type name. (Hindi lines removed 2026-12-07: the only Hindi on the site is the hero quote.) */
+export const typeQuotes: Record<ProjectType, { english: string }> = {
+  plots: { english: "Your own land, the foundation of your dreams." },
+  villas: { english: "Your own courtyard, your own sky." },
+  apartments: { english: "The buzz of the city, the calm of home." },
+  commercial: { english: "The right address, a growing business." },
 };
 
 /** Based on the Our Story page (from maxrealty.in): who we are, what we check, vision and mission. */

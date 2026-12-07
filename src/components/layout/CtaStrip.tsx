@@ -7,22 +7,27 @@ import { EnquireButton } from "./Enquiry";
 
 /**
  * Closing CTA box (compact): hands fitting the last tiles into a house-shaped opening on a sunlit wall (a family's shadow inside), dark-brown text on the left, one button.
+ * Default copy is the client's (2026-12-07): "Don't Just Imagine. Experience It." Pages may pass their own heading and line.
  * Phones: text on a warm panel, photo below. Desktop: the photo spreads across the whole box; only a light wash sits behind the text.
  */
 export function CtaStrip({
-  title = "Ready to see it in ",
-  accent = "person?",
-  sub = "Free site visit. We'll plan the route.",
-  hindi = "चलिए, साइट पर मिलते हैं।",
+  title = "Don't Just Imagine. ",
+  accent = "Experience It.",
+  sub = "Your dream property is just one visit away.",
+  points = ["Free Site Visit", "Hassle-Free Scheduling"],
+  button = "Book a Free Visit",
   project,
 }: {
   title?: string;
   accent?: string;
   sub?: string;
-  hindi?: string;
+  /** Short promises under the line, shown with a divider between them */
+  points?: string[];
+  button?: string;
   project?: string;
 }) {
-  // Short headings ("Ready to see it in person?") sit on one line; longer ones (About page) wrap as usual.
+  // Short headings ("Walk the site with us.") sit on one line; longer ones put the accent on its own line
+  // ("Don't Just Imagine." / "Experience It.").
   const oneLine = (title + accent).length <= 28;
   return (
     <section className={cn("px-4 py-16 md:px-6 lg:py-20", playfair.variable)}>
@@ -44,28 +49,30 @@ export function CtaStrip({
 
         <Stagger className="relative order-1 flex flex-col items-start px-6 pb-6 pt-10 text-left md:px-12 lg:order-none lg:max-w-[720px] lg:px-16 lg:py-14">
           <RevealItem>
-            <p className="t-eyebrow text-[#6b4426]">
-              <span className="mr-2 inline-block h-1.5 w-1.5 -translate-y-px rounded-full bg-[#8a4a1f] align-middle" />
-              Next step
-            </p>
-          </RevealItem>
-          <RevealItem>
-            <h2 className={cn("t-h2 mt-3 text-[#3b2314]", oneLine ? "whitespace-nowrap max-sm:!text-[7.2vw]" : "max-w-[16ch]")}>
+            <h2 className={cn("t-h2 text-[#3b2314]", oneLine && "whitespace-nowrap max-sm:!text-[7.2vw]")}>
               {title}
+              {!oneLine && <br />}
               <AccentWord color="font-[family-name:var(--font-playfair)] italic font-semibold text-[#8a4a1f]">{accent}</AccentWord>
             </h2>
           </RevealItem>
           <RevealItem>
             <p className="mt-3 text-[17px] leading-[1.6] text-[#5a3a22]">{sub}</p>
-            {hindi && (
-              <p lang="hi" className="hindi mt-1 !text-[#7a3f17]">
-                {hindi}
-              </p>
-            )}
           </RevealItem>
+          {points.length > 0 && (
+            <RevealItem>
+              <ul className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 text-[14px] font-semibold text-[#6b4426]">
+                {points.map((p, i) => (
+                  <li key={p} className="flex items-center gap-3">
+                    {i > 0 && <span className="h-4 w-px bg-[#8a4a1f]/50" aria-hidden="true" />}
+                    {p}
+                  </li>
+                ))}
+              </ul>
+            </RevealItem>
+          )}
           <RevealItem className="mt-7">
             <EnquireButton size="lg" magnetic project={project}>
-              Book a site visit
+              {button}
             </EnquireButton>
           </RevealItem>
         </Stagger>

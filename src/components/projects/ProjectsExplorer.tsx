@@ -243,9 +243,6 @@ export function CantFindCard() {
           <p className="t-eyebrow text-muted">Not on the list?</p>
           <h2 className="mt-4 text-[28px] font-extrabold leading-tight tracking-[-0.02em] md:text-[32px]">Can&apos;t find what you need?</h2>
           <p className="mt-4 text-muted">Tell us your budget, area and type. An advisor will shortlist verified options, including projects not listed here yet.</p>
-          <p lang="hi" className="hindi mt-2">
-            बताइए, हम ढूंढ देंगे।
-          </p>
         </div>
         <div className="mt-8 shrink-0 lg:mt-0">
           <EnquireButton mode="enquire" size="lg" magnetic>

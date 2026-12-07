@@ -42,7 +42,8 @@
   --color-success: #1a7f45; /* AA-safe shade of #1E8E4E (5.0:1 with white) */
 
   --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
-  --font-hindi: var(--font-devanagari), var(--font-jakarta), sans-serif;
+  /* The only Hindi on the site is the hero quote; its serif font is loaded by the hero (components/home/hero/fonts.ts). */
+  --font-hindi: var(--font-deva-serif), "Noto Serif Devanagari", var(--font-jakarta), sans-serif;
   --font-script: var(--font-script-face), cursive;
 
   /* Radii system: 8 / 16 / 24 / pill */
@@ -183,12 +184,6 @@
 @utility t-num {
   font-variant-numeric: tabular-nums;
   font-weight: 800;
-}
-@utility hindi {
-  font-family: var(--font-hindi);
-  font-weight: 600;
-  color: var(--color-red-700);
-  letter-spacing: 0;
 }
 
 /* Content container: 1200px + 24px gutters */

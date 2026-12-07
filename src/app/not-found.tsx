@@ -32,9 +32,6 @@ export default function NotFound() {
               This plot isn&apos;t on <span className="text-red-500">our map</span>.
             </h1>
             <p className="t-body-l mx-auto mt-4 max-w-[48ch] text-muted">The page you&apos;re looking for has moved or never existed. Search a project or area instead.</p>
-            <p lang="hi" className="hindi mt-2">
-              रास्ता भटक गए? हम सही जगह ले चलते हैं।
-            </p>
           </Reveal>
           <Reveal delay={0.2} className="mt-12 w-full">
             <NotFoundSearch />

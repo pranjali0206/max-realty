@@ -91,9 +91,6 @@ export default async function ProjectPage({ params }: Props) {
                           Interested in {project.name}?
                         </h2>
                         <p className="mt-4 text-muted">Leave your number. An advisor who knows this project will call with the latest price, availability and visit slots.</p>
-                        <p lang="hi" className="hindi mt-2">
-                          सही प्रॉपर्टी, सही दाम, सही सलाह
-                        </p>
                       </div>
                       <div className="rounded-md bg-white p-6 shadow-card">
                         <LeadForm source={`project:${project.slug}`} fields={[F.name, F.phone, F.timelineSelect]} defaults={{ project: project.name }} waProject={project.name} />

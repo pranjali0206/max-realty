@@ -10,7 +10,6 @@ export const resaleAssistance: ServiceContent = {
   oneLiner: "Sell through our network",
   intro:
     "List your plot, villa or flat with us. We price it right, check the papers, show it to verified buyers and handle everything till registry.",
-  hindi: "आपकी प्रॉपर्टी, सही खरीदार तक।",
   ticks: ["Realistic pricing advice", "Only screened buyers visit", "Paperwork handled till registry"],
   heroChip: { icon: ShieldCheck, label: "Our promise", value: "No spam calls, ever" },
   image: {
@@ -61,7 +60,7 @@ export const resaleAssistance: ServiceContent = {
     { q: "Can you help me buy my next home too?", a: "Yes. Many sellers buy their next property through us, with the same advisor handling both." },
   ],
   relatedProjects: ["kanadia-top-colony", "ruchi-lifescapes", "aravali-parisar"],
-  cta: { title: "Ready to sell? Let's find the right buyer.", sub: "Fair price, real buyers, paperwork handled.", hindi: "आपकी प्रॉपर्टी, सही खरीदार तक।" },
+  cta: { title: "Ready to sell? Let's find the right buyer.", sub: "Fair price, real buyers, paperwork handled." },
   form: { title: "Have a question first?", intro: "Leave your number and an advisor will call." },
   seo: {
     title: "Sell Your Property in Indore: Resale Assistance | Max Realty",

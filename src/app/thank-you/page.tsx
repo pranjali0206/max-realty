@@ -32,9 +32,6 @@ export default function ThankYouPage() {
           <p className="t-body-l mx-auto mt-4 max-w-[52ch] text-muted">
             We usually call back within office hours ({site.hours}). Need an answer now? Message us on WhatsApp or call directly.
           </p>
-          <p lang="hi" className="hindi mt-2">
-            {site.hindiLine}
-          </p>
         </Reveal>
         <Reveal delay={0.2} className="mt-12 flex flex-col gap-3 sm:flex-row">
           <Button href={waLink()} variant="whatsapp" size="lg" icon={<WhatsAppIcon />}>

@@ -5,7 +5,6 @@ export const servicesHub = {
   h1: "How we help you buy, finance and {accent} property in Indore.",
   accent: "sell",
   intro: "Buying property is more than picking a project. We help with the loan, the papers, the price and, later, the resale. One advisor, start to finish.",
-  hindi: "सही प्रॉपर्टी, सही दाम, सही सलाह",
   image: {
     src: "/images/services/services-hub-hero.webp",
     alt: "Illustration: a property advisor explaining options to a young couple at an office desk",
@@ -33,5 +32,5 @@ export const servicesHub = {
       a: "Usually within working hours on the same or next working day. For anything urgent, WhatsApp or call us directly.",
     },
   ] satisfies Faq[],
-  cta: { title: "Not sure where to start? Talk to us.", sub: "One call, and we'll guide the rest.", hindi: "एक कॉल, बाकी हम संभालेंगे।" },
+  cta: { title: "Not sure where to start? Talk to us.", sub: "One call, and we'll guide the rest." },
 };

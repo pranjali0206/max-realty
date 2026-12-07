@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { ArrowRight, MapPin, Phone } from "lucide-react";
 import { getProject } from "@/data/projects";
-import { homeFaqs, site } from "@/data/site";
+import { homeFaqs } from "@/data/site";
 import { Button } from "@/components/ui/Button";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { Accordion } from "@/components/ui/Accordion";
@@ -161,15 +161,6 @@ export default function DesignSystemPage() {
               <p className="t-num text-[32px] tracking-[-0.02em]">₹55 L · ₹1.2 Cr · 1,00,000</p>
             </div>
             <div className="grid gap-2 md:grid-cols-[240px_1fr] md:gap-8">
-              <p className="t-small text-muted">Hindi · 600 · red-700 · 0.9×</p>
-              <div>
-                <p className="t-body-l text-muted">Right property, right price, right advice.</p>
-                <p lang="hi" className="hindi text-[16px]">
-                  {site.hindiLine}
-                </p>
-              </div>
-            </div>
-            <div className="grid gap-2 md:grid-cols-[240px_1fr] md:gap-8">
               <p className="t-small text-muted">Link · 1.5px, offset 5px</p>
               <p>
                 <a href="#type" className="link-u font-semibold decoration-n-200 hover:text-red-700 hover:decoration-red-500">
@@ -320,7 +311,7 @@ export default function DesignSystemPage() {
         {/* Section header */}
         <Block id="section-header" title="Section header" note="Eyebrow → H2 with one red word (mask wipe + underline draw) → intro (max 600px).">
           <div className="rounded-lg border border-dashed border-n-200 p-8 md:p-12">
-            <SectionHeader eyebrow="Projects" title="Projects we trust. {accent}" accent="Plots we stand behind." intro="Every project here is RERA-registered and personally checked by our team." hindi={site.hindiLine} />
+            <SectionHeader eyebrow="Projects" title="Projects we trust. {accent}" accent="Plots we stand behind." intro="Every project here is RERA-registered and personally checked by our team." />
           </div>
         </Block>
 

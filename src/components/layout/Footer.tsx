@@ -55,9 +55,6 @@ export function Footer() {
           <p className="mt-6 max-w-[280px] text-[15px] text-white/70">
             Verified new projects in Indore since 2014. One advisor from first visit to registry.
           </p>
-          <p lang="hi" className="hindi mt-3 !text-dark-accent">
-            {site.hindiLine}
-          </p>
           <div className="mt-6 flex gap-2">
             {[
               { href: site.social.facebook, label: "Facebook", Icon: FacebookIcon },

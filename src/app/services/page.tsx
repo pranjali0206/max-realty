@@ -43,7 +43,6 @@ export default function ServicesPage() {
         title={hub.h1}
         accent={hub.accent}
         intro={hub.intro}
-        hindi={hub.hindi}
         service="Buying a property"
         image={hub.image.src}
         imageAlt={hub.image.alt}
@@ -75,7 +74,7 @@ export default function ServicesPage() {
 
       <ServiceFaq faqs={hub.faqs} title="Questions about our {accent}." accent="services" />
 
-      <ServiceCtaBand title={hub.cta.title} sub={hub.cta.sub} hindi={hub.cta.hindi} service="Buying a property" />
+      <ServiceCtaBand title={hub.cta.title} sub={hub.cta.sub} service="Buying a property" />
 
       <ServiceEnquirySection service="Buying a property" title="Tell us what you need" intro="One call, and we'll point you to the right help." source="service:hub" />
     </>

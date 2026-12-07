@@ -4,7 +4,7 @@ import { HScroll } from "@/components/ui/HScroll";
 import { Button } from "@/components/ui/Button";
 import { ProjectCard } from "@/components/project/ProjectCard";
 import { Reveal } from "@/components/ui/Reveal";
-import { devanagariSerif, playfair } from "@/components/home/hero/fonts";
+import { playfair } from "@/components/home/hero/fonts";
 import { typeQuotes } from "@/content/home";
 import { cn } from "@/lib/cn";
 
@@ -12,7 +12,7 @@ const order = Object.keys(typeLabels) as ProjectType[];
 
 export function ProjectsByType() {
   return (
-    <section className={cn("relative pb-8 pt-16 lg:pb-10 lg:pt-[120px]", playfair.variable, devanagariSerif.variable)}>
+    <section className={cn("relative pb-8 pt-16 lg:pb-10 lg:pt-[120px]", playfair.variable)}>
       <div className="container-site">
         <SectionHeader
           eyebrow="Projects"
@@ -39,10 +39,9 @@ export function ProjectsByType() {
                       “
                     </span>
                     <div>
-                      <p lang="hi" className="font-[family-name:var(--font-deva-serif)] text-[20px] font-semibold leading-[1.4] text-red-700 md:text-[22px]">
-                        {typeQuotes[type].hindi}
+                      <p className="font-[family-name:var(--font-playfair)] text-[20px] font-semibold italic leading-[1.4] text-red-700 md:text-[22px]">
+                        {typeQuotes[type].english}
                       </p>
-                      <p className="mt-1 text-[14px] text-muted">{typeQuotes[type].english}</p>
                     </div>
                   </div>
                 </Reveal>

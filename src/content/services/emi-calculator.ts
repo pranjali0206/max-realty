@@ -10,7 +10,6 @@ export const emiCalculator: ServiceContent = {
   oneLiner: "Plan your monthly payment",
   intro:
     "Move the sliders to see your monthly EMI, total interest and a year-by-year breakup. When the numbers feel right, we'll help you get the loan sanctioned.",
-  hindi: "पहले हिसाब, फिर फ़ैसला।",
   ticks: ["Monthly EMI, total interest and total cost", "Year-wise breakup you can download", "Share the result with family"],
   heroChip: { icon: Calculator, label: "Free tool", value: "No sign-up, works on phone" },
   image: {
@@ -70,7 +69,7 @@ export const emiCalculator: ServiceContent = {
     },
   ],
   relatedProjects: ["spring-valley", "aravali-parisar", "kanadia-top-colony"],
-  cta: { title: "Like the numbers? Let's get the loan sanctioned.", sub: "A loan advisor will compare offers for your EMI plan.", hindi: "लोन की भागदौड़ हम संभालेंगे।" },
+  cta: { title: "Like the numbers? Let's get the loan sanctioned.", sub: "A loan advisor will compare offers for your EMI plan." },
   form: { title: "Talk to a loan advisor", intro: "Share your number. We'll call back with options that match your EMI plan." },
   seo: {
     title: "Home Loan EMI Calculator for Indore Property | Max Realty",

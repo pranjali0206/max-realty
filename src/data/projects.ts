@@ -1,4 +1,5 @@
 import type { CorridorId } from "./site";
+import { videoPoster, videoSrc } from "@/lib/video";
 
 /**
  * Project data, imported from the current maxrealty.in (WordPress/Houzez listings + project
@@ -81,7 +82,7 @@ export interface Project {
 const P = (unit: Price["unit"], value: number | null = null): Price => ({ value, unit });
 const img = (slug: string, n: number) => Array.from({ length: n }, (_, i) => `/projects/${slug}/${String(i + 1).padStart(2, "0")}.webp`);
 const vid = (group: string, n: number): ProjectVideo[] =>
-  Array.from({ length: n }, (_, i) => ({ src: `/videos/${group}-${i + 1}.mp4`, poster: `/videos/${group}-${i + 1}.jpg` }));
+  Array.from({ length: n }, (_, i) => ({ src: videoSrc(`${group}-${i + 1}`), poster: videoPoster(`${group}-${i + 1}`) }));
 
 export const projects: Project[] = [
   {

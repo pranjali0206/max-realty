@@ -47,7 +47,6 @@ export function ServiceHero({
   lead,
   intro,
   ticks,
-  hindi,
   service,
   image,
   imageAlt,
@@ -61,7 +60,6 @@ export function ServiceHero({
   lead?: string;
   intro: string;
   ticks?: string[];
-  hindi?: string;
   /** Service name pre-selected in the enquiry modal + WhatsApp message */
   service: string;
   image: string;
@@ -117,13 +115,6 @@ export function ServiceHero({
                 WhatsApp us
               </Button>
             </div>
-            {hindi && (
-              <div className="hero-in" style={{ "--d": "420ms" } as CSSProperties}>
-                <p lang="hi" className="hindi mt-6">
-                  {hindi}
-                </p>
-              </div>
-            )}
           </div>
 
           <div className="hero-in relative lg:col-span-6" style={{ "--d": "150ms" } as CSSProperties}>
@@ -373,7 +364,7 @@ export function RelatedBlock({ services, projectSlugs }: { services: ServiceCont
 
 /* ───────────── 10. CTA band (solid ink) ───────────── */
 
-export function ServiceCtaBand({ title, sub, hindi, service }: { title: string; sub: string; hindi?: string; service: string }) {
+export function ServiceCtaBand({ title, sub, service }: { title: string; sub: string; service: string }) {
   return (
     <section className="px-4 py-16 md:px-6 lg:py-24">
       <div className="relative isolate mx-auto max-w-[1200px] overflow-hidden rounded-lg bg-ink px-6 py-16 text-center md:px-12 lg:py-20">
@@ -391,11 +382,6 @@ export function ServiceCtaBand({ title, sub, hindi, service }: { title: string; 
           </RevealItem>
           <RevealItem>
             <p className="t-body-l mt-4 text-white/75">{sub}</p>
-            {hindi && (
-              <p lang="hi" className="hindi mt-1 !text-dark-accent">
-                {hindi}
-              </p>
-            )}
           </RevealItem>
           <RevealItem className="mt-10 flex flex-col items-center gap-3 sm:flex-row">
             <EnquireButton service={service} mode="enquire" size="lg" magnetic>

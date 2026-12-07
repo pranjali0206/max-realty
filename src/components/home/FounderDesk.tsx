@@ -46,9 +46,6 @@ export function FounderDesk() {
               <span className="h-px w-12 bg-red-500" aria-hidden="true" />
               <p className="font-script text-[28px] text-ink">{site.founder}</p>
             </div>
-            <p lang="hi" className="hindi mt-4">
-              {site.hindiLine}
-            </p>
           </RevealItem>
         </Stagger>
       </div>

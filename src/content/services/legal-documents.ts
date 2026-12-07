@@ -10,7 +10,6 @@ export const legalDocuments: ServiceContent = {
   oneLiner: "Title, RERA and approvals checked",
   intro:
     "Before you pay a token, we check the title, RERA registration and approvals, explain what each paper means, and stay with you through agreement and registry.",
-  hindi: "कागज़ पहले, पैसा बाद में।",
   ticks: ["Title, RERA and approvals checked", "Plain-language answers, no jargon", "With you on registry day"],
   heroChip: { icon: ShieldCheck, label: "Before booking", value: "8-point paper check" },
   image: {
@@ -82,7 +81,7 @@ export const legalDocuments: ServiceContent = {
     },
   ],
   relatedProjects: ["satvik-green", "oscar-sanctuary", "madhuvan"],
-  cta: { title: "Buy with every paper checked.", sub: "Papers explained, questions answered, registry handled.", hindi: "कागज़ पहले, पैसा बाद में।" },
+  cta: { title: "Buy with every paper checked.", sub: "Papers explained, questions answered, registry handled." },
   form: { title: "Get your documents checked", intro: "Tell us which property you're considering. We'll call and tell you what to collect." },
   disclaimer: "This is general guidance, not legal advice. Documents are reviewed by our legal partner.",
   seo: {
